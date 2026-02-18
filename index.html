@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Attendance | System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="container">
+        <div id="login-panel" class="card">
+            <h1 class="app-title">NEXUS <span class="thin">LOGIN</span></h1>
+            <p class="hint">សូមបញ្ចូលព័ត៌មាននិស្សិតដើម្បីបន្ត</p>
+            
+            <input type="text" id="student-id" placeholder="អត្តលេខនិស្សិត (ID)...">
+            <input type="text" id="username" placeholder="ឈ្មោះពេញរបស់អ្នក...">
+            
+            <div class="row">
+                <select id="gender">
+                    <option value="" disabled selected>ជ្រើសរើសភេទ</option>
+                    <option value="ប្រុស">ប្រុស</option>
+                    <option value="ស្រី">ស្រី</option>
+                </select>
+                <input type="text" id="user-class" placeholder="ថ្នាក់ (ឧ: M2)">
+            </div>
+            
+            <button class="btn btn-primary" onclick="doLogin()">ចូលទៅកាន់ DASHBOARD</button>
+        </div>
+
+        <div id="dash-panel" class="card" style="display: none;">
+            <div class="user-info">
+                <h2 id="display-name"></h2>
+                <p id="display-detail"></p>
+            </div>
+
+            <div class="selection-box">
+                <label>ជ្រើសរើសមុខវិជ្ជា</label>
+                <select id="subject-select">
+                    <option>Core English II</option>
+                    <option>Writing Skills</option>
+                    <option>Database</option>
+                    <option>Python programming</option>
+                    <option>OOPs & M</option>
+                    <option>Statistic</option>
+                    <option>Digital design</option>
+                </select>
+            </div>
+
+            <div class="status-grid">
+                <button class="btn-opt present" onclick="sendData('មករៀន')">មករៀន</button>
+                <button class="btn-opt leave" onclick="sendData('សុំច្បាប់')">សុំច្បាប់</button>
+                <button class="btn-opt absent" onclick="sendData('អវត្តមាន')">អវត្តមាន</button>
+            </div>
+            
+            <button class="btn-text" onclick="location.reload()">← ត្រឡប់ក្រោយ</button>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div id="modal-msg"></div>
+            <button class="btn btn-primary" onclick="closeModal()">យល់ព្រម</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
